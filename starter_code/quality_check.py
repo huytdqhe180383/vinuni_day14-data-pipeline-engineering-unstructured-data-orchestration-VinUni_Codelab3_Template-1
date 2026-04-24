@@ -19,5 +19,5 @@ def run_semantic_checks(doc_dict: dict) -> bool:
     for keyword in toxic_keywords:
         if keyword.lower() in lower_content:
             return False
-            
+    # C
     return True
