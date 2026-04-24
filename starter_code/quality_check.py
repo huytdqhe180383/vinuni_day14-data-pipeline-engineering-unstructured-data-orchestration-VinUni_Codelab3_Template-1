@@ -6,18 +6,16 @@ def run_semantic_checks(doc_dict: dict) -> bool:
     content = doc_dict.get("content", "")
     
     # 1. Kiểm tra độ dài: Nếu content trống hoặc < 10 ký tự -> False
-    # TODO: Thực hiện kiểm tra độ dài ở đây
     if not isinstance(content, str):
-        content = "" if content is None else str(content)
-    if not content or len(content.strip()) < 10:
+        content = str(content)
+    if len(content.strip()) < 10:
         return False
     
     # 2. Kiểm tra từ khóa lỗi
     toxic_keywords = ["Null pointer exception", "OCR Error", "Traceback"]
-    # TODO: Lặp qua các từ trong toxic_keywords, nếu từ đó xuất hiện trong content -> Trả về False
-    lower_content = content.lower()
+    lowered_content = content.lower()
     for keyword in toxic_keywords:
-        if keyword.lower() in lower_content:
+        if keyword.lower() in lowered_content:
             return False
-    # C
+            
     return True
